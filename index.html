@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Turn a link or short text into a scannable QR code.">
+  <link rel="stylesheet" href="refined.css">
+</head>
+<body>
+  <main class="qr-page">
+    <div class="qr-layout">
+      <section class="qr-controls">
+        <h1 class="page-title">QR Code Generator</h1>
+        <p class="page-subtitle">Turn a link or any short text into a clean, scannable QR code.</p>
+
+        <form class="qr-form" id="qrForm" novalidate>
+          <div class="field">
+            <label for="inputText">Link or text</label>
+            <input
+              type="text"
+              id="inputText"
+              name="inputText"
+              value="https://www.example.com"
+              placeholder="https://example.com or short text"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+
+          <p class="error-message" id="errorMessage" role="alert" hidden></p>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn" id="generateQR">Generate</button>
+            <button type="button" class="text-btn" id="downloadQR" hidden>Download PNG</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="qr-preview" aria-label="Generated QR code">
+        <div class="qrcode-frame" id="qrcode"></div>
+        <p class="preview-caption" id="previewCaption"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://www.arycodes.com/" class="footer-brand" rel="noopener noreferrer">AryCodes</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
